@@ -1,0 +1,23 @@
+name: Build Xed Theme
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch theme for Rust
+        run: python3 patch.py
+      - name: Build .xed
+        run: |
+          chmod +x c.sh
+          ./c.sh build github
+          ls -lh output
+      - name: Upload theme
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-github-theme
+          path: output/github.xed
